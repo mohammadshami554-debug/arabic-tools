@@ -1,0 +1,83 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#1a0b4b">
+<title>زهقان | تحدي الزهق</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="bg"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div id="confetti"></div>
+
+<section id="home" class="screen on">
+ <div class="hero">
+  <svg class="heroart" viewBox="0 0 200 140" aria-hidden="true">
+   <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff3d81"/><stop offset="1" stop-color="#ff8a00"/></linearGradient>
+   <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#19c3ff"/><stop offset="1" stop-color="#6a3df0"/></linearGradient></defs>
+   <rect x="14" y="30" width="86" height="76" rx="20" fill="url(#g1)" transform="rotate(-8 57 68)"/>
+   <rect x="100" y="24" width="86" height="76" rx="20" fill="url(#g2)" transform="rotate(7 143 62)"/>
+   <text x="57" y="88" font-size="60" font-weight="900" text-anchor="middle" fill="#fff" transform="rotate(-8 57 68)">؟</text>
+   <text x="143" y="82" font-size="60" font-weight="900" text-anchor="middle" fill="#fff" transform="rotate(7 143 62)">!</text>
+  </svg>
+  <h1 id="gname"></h1>
+  <p class="tagline">تحدي الزهق</p><p class="sub">ألعاب جماعية بين فريقين. مين بيعرف أكثر؟</p>
+ </div>
+ <div class="stack">
+  <button class="btn big" id="start">ابدأ لعبة جديدة</button>
+  <p class="note" id="credits"></p>
+  <button class="btn ghost" id="haveCode">عندي كود</button>
+ </div>
+</section>
+
+<section id="hub" class="screen">
+ <h2>اختاروا لعبة</h2>
+ <div class="teamsin"><div class="tin a"><label>الفريق الأول</label><input id="n1" value="الفريق الأول"></div><div class="tin b"><label>الفريق الثاني</label><input id="n2" value="الفريق الثاني"></div></div>
+ <p class="note" id="credits2"></p>
+ <div class="hubgrid" id="hubgrid"></div>
+ <button class="btn ghost small" id="hubBack">الرئيسية</button>
+</section>
+<section id="mini" class="screen">
+ <div class="miniTop"><button class="btn ghost small" id="miniBack">القائمة</button><h2 id="miniTitle"></h2></div>
+ <div id="miniScore" class="score"></div><div id="miniBody" class="minibody"></div>
+</section>
+<section id="lock" class="screen">
+ <div class="panel center">
+  <svg class="bigicon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <h2>خلصت الألعاب المجانية</h2>
+  <p class="sub">للحصول على كود لعب تواصل معنا على واتساب. السعر <b id="price"></b> لكل <b id="per"></b> ألعاب.</p>
+  <a id="wa"><button class="btn green wide">اطلب كود عبر واتساب</button></a>
+  <input id="codeIn" placeholder="اكتب الكود هنا" dir="ltr"><button class="btn wide" id="codeBtn">تفعيل</button>
+  <p class="note" id="codeMsg"></p><button class="btn ghost" id="lockBack">رجوع</button>
+ </div>
+</section>
+
+<section id="setup" class="screen">
+ <h2>جهزوا الفرق</h2>
+  <div class="pickturn" id="pickTurn"></div>
+ <div class="cats" id="cats"></div>
+ <button class="btn big" id="go" disabled>يلا نبدأ</button>
+</section>
+
+<section id="game" class="screen">
+ <div class="score"><div class="team a" id="t1"><span id="tn1"></span><b id="ts1">0</b><div class="help" id="h1"></div></div>
+ <div class="team b" id="t2"><span id="tn2"></span><b id="ts2">0</b><div class="help" id="h2"></div></div></div>
+ <div class="turn" id="turn"></div><div class="board" id="board"></div>
+ <button class="btn ghost small" id="endEarly">إنهاء اللعبة</button>
+</section>
+
+<section id="q" class="screen">
+ <div class="qtop" id="qtop"><div class="qic" id="qic"></div><span id="qcat"></span><span class="pill" id="qpts"></span></div>
+ <div class="score mini"><div class="team a" style="padding:6px"><span id="qn1"></span><div class="help" id="qh1"></div></div><div class="team b" style="padding:6px"><span id="qn2"></span><div class="help" id="qh2"></div></div></div>
+ <div class="ring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="45" class="rbg"/><circle cx="50" cy="50" r="45" class="rfg" id="rfg"/></svg><div class="timer" id="timer">60</div></div>
+ <div class="qvis" id="qvis"></div><div class="qcard" id="qtext"></div><div class="ans" id="atext"></div><p class="note hint" id="hint"></p>
+ <div class="row"><button class="btn ghost" id="timerBtn">ابدأ الوقت</button><button class="btn" id="reveal">اكشف الجواب</button></div>
+ <div class="row" id="awardRow" style="display:none"><button class="btn tA" id="w1"></button><button class="btn tB" id="w2"></button><button class="btn ghost" id="w0">ولا أحد</button></div>
+</section>
+
+<section id="win" class="screen">
+ <div class="panel center">
+  <svg class="trophy" viewBox="0 0 64 64"><defs><linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient></defs>
+  <path d="M18 8h28v16a14 14 0 0 1-28 0z" fill="url(#gt)"/><path d="M18 12H8c0 10 4 16 12 18M46 12h10c0 10-4 16-12 18" fill="none" stroke="#ffb703" stroke-width="4"/><rect x="28" y="38" width="8" height="10" fill="#ffb703"/><rect x="20" y="48" width="24" height="8" rx="3" fill="url(#gt)"/></svg>
+  <h2>النتيجة النهائية</h2><h1 id="winner"></h1>
+  <div class="score"><div class="team a"><span id="fn1"></span><b id="fs1"></b></div><div class="team b"><span id="fn2"></span><b id="fs2"></b></div></div>
+  <button class="btn big" id="again">لعبة جديدة</button>
+ </div>
+</section>
+<script src="questions.js"></script><script src="maps.js"></script><script src="vis.js"></script><script src="questions2.js"></script><script src="codes.js"></script><script src="words.js"></script><script src="sets.js"></script><script src="game.js"></script></body></html>
