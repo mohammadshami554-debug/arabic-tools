@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حاسبة الزكاة</title><meta name="description" content="احسب زكاة المال والذهب والفضة وعروض التجارة"><link rel="stylesheet" href="style.css"></head><body>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" style="vertical-align:middle" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 7l3-3 3 3-3 3M3 21l9-9M12 12l-2-5 3-3 5 2" /></svg> أدواتي</a><nav><a href="zakat.html">حاسبة الزكاة</a><a href="salary.html">حاسبة الراتب الصافي</a><a href="date.html">محول التاريخ هجري وميلادي</a><a href="age.html">حاسبة العمر</a><a href="image.html">ضغط الصور</a><a href="percent.html">حاسبة النسبة المئوية</a></nav></header><main><h1>حاسبة الزكاة</h1><div class="box">
+<label>سعر غرام الذهب (عيار 24) بعملتك<input id="gp" type="number" inputmode="decimal"></label>
+<label>النقد والمدخرات<input id="cash" type="number" inputmode="decimal"></label>
+<label>الذهب (غرام، عيار 24)<input id="gold" type="number" inputmode="decimal"></label>
+<label>قيمة الفضة<input id="silver" type="number" inputmode="decimal"></label>
+<label>عروض التجارة والاستثمار<input id="trade" type="number" inputmode="decimal"></label>
+<label>الديون المستحقة عليك الآن<input id="debt" type="number" inputmode="decimal"></label>
+<button onclick="calc()">احسب</button><div id="out" class="out"></div></div>
+<p class="note">النصاب = 85 غرام ذهب، والزكاة 2.5% إذا بلغ المال النصاب ومر عليه عام هجري. استشر أهل العلم في حالتك.</p></main><footer><p>أدوات مجانية بالعربي. الحسابات تقريبية وللاستئناس فقط.</p><p><a href="privacy.html">الخصوصية</a></p></footer><script>const $=id=>document.getElementById(id),n=id=>parseFloat($(id).value)||0,fmt=x=>x.toLocaleString("en-US",{maximumFractionDigits:2});function calc(){const g=n("gp");if(!g){$("out").textContent="أدخل سعر غرام الذهب";return}
+const total=n("cash")+n("gold")*g+n("silver")+n("trade")-n("debt"),nis=85*g;
+$("out").innerHTML=`صافي المال: ${fmt(total)}<br>النصاب: ${fmt(nis)}<br>`+(total>=nis?`<b>الزكاة الواجبة: ${fmt(total*0.025)}</b>`:"لم تبلغ النصاب، لا زكاة عليك")}</script></body></html>
