@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://mohammadshami554-debug.github.io/arabic-tools/sitemap.xml
